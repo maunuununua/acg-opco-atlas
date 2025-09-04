@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACG CyberAcademy - Parcours OPCO Atlas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .header {
+            background: white;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #007bff, #00c6ff);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .company-info {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-menu li a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .nav-menu li a:hover, .nav-menu li a.active {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            background: #ff6b35;
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            background: #e55529;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .page {
+            display: none;
+            padding: 3rem 0;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .breadcrumb {
+            background: #f8f9fa;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .breadcrumb-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .section {
+            margin-bottom: 3rem;
+        }
+
+        .section h2 {
+            color: #1e3c72;
+            margin-bottom: 1.5rem;
+            font-size: 2.2rem;
+            text-align: center;
+        }
+
+        .section h3 {
+            color: #2a5298;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .parcours-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .parcours-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .parcours-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .parcours-card h3 {
+            color: #1e3c72;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .parcours-duration {
+            background: #007bff;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .parcours-description {
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .parcours-highlights {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .parcours-highlights li {
+            padding: 0.3rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .parcours-highlights li:before {
+            content: "✓";
+            color: #28a745;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .partners-section {
+            background: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .partners-logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .partner-logo {
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+            font-weight: bold;
+            color: #666;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #007bff, #00c6ff);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .info-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .contact-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .back-button {
+            background: #6c757d;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-right: 1rem;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .back-button:hover {
+            background: #545b62;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo-section">
+                <div class="logo">ACG</div>
+                <div class="company-info">
+                    <div style="font-weight: bold; color: #333;">ACG CyberAcademy</div>
+                    <div>Leader dans le secteur des formations en cybersécurité</div>
+                </div>
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#" onclick="showPage('accueil')">Accueil</a></li>
+                    <li><a href="#" onclick="showPage('formations')">Formations</a></li>
+                    <li><a href="#" onclick="showPage('elearning')">E-Learning</a></li>
+                    <li><a href="#" onclick="showPage('parcours')" class="active">Parcours</a></li>
+                    <li><a href="#" onclick="showPage('mba')">MBA</a></li>
+                    <li><a href="#" onclick="showPage('entreprise')">Espace Entreprise</a></li>
+                    <li><a href="#" onclick="showPage('financements')">Financements</a></li>
+                    <li><a href="#" onclick="showPage('univers')">Notre Univers</a></li>
+                </ul>
+            </nav>
+            <div class="contact-info">
+                <div>📞 +33 1 89 62 34 30</div>
+                <div>✉️ formation@acgcybersecurity.fr</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page d'accueil OPCO Atlas -->
+    <div id="opco-landing" class="page active">
+        <div class="hero">
+            <div class="hero-content">
+                <h1>CyberMissions : Devenez Opérationnel(le), Pour de Vrai</h1>
+                <p>Formations certifiantes en cybersécurité en partenariat avec OPCO Atlas</p>
+                <a href="#parcours-section" class="cta-button">Découvrir nos Parcours</a>
+            </div>
+        </div>
+
+        <div class="container">
+            <section class="section">
+                <h2>Une Approche Révolutionnaire de la Formation en Cybersécurité</h2>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3>Le Concept CyberMissions</h3>
+                        <p>Une campagne immersive où les apprenants deviennent les héros d'opérations cyber simulées en Lab, sur de vrais scénarios, avec de vrais outils, encadrés par des pros du terrain (SOC, CERT, audits PASSI).</p>
+                        <p><strong>Fil rouge créatif :</strong> "Vivez la mission, pas juste la formation"</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>Le LAB : Notre Atout Majeur</h3>
+                        <p>Le Lab n'est pas un bonus. C'est le cœur. C'est là que le "Learning by Doing" prend vie.</p>
+                        <ul class="parcours-highlights">
+                            <li>Simulation active (attaque/défense en conditions réelles)</li>
+                            <li>Travail en équipe (atelier collaboratif, décision en temps réel)</li>
+                            <li>Expérimentation sans risque, mais avec adrénaline</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="partners-section">
+                <h2>Partenariat Stratégique</h2>
+                <p>ACG CyberAcademy s'associe à Skillsoft Global Knowledge et OPCO Atlas pour vous proposer des certifications reconnues par les branches professionnelles.</p>
+                <div class="partners-logos">
+                    <div class="partner-logo">ACG CyberSecurity</div>
+                    <div class="partner-logo">Skillsoft Global Knowledge</div>
+                    <div class="partner-logo">OPCO Atlas</div>
+                </div>
+            </section>
+
+            <section id="parcours-section" class="section">
+                <h2>Nos Deux Missions Certifiantes</h2>
+                <div class="parcours-grid">
+                    <div class="parcours-card" onclick="showParcourDetails('dtisi')">
+                        <h3>'DTISI' - Mission DÉFENSE</h3>
+                        <div class="parcours-duration">23 jours / 161 heures</div>
+                        <div class="parcours-description">
+                            <strong>Détecter et traiter des incidents de sécurité informatique</strong>
+                        </div>
+                        <ul class="parcours-highlights">
+                            <li>Détection des incidents de sécurité informatique</li>
+                            <li>Traitement des incidents de premier niveau</li>
+                            <li>Contribution opérationnelle à la gestion de crise</li>
+                            <li>Travail en équipe au sein d'un SOC, CSIRT, CERT</li>
+                        </ul>
+                        <div style="text-align: center; margin-top: 1rem;">
+                            <span class="cta-button">En Savoir Plus</span>
+                        </div>
+                    </div>
+
+                    <div class="parcours-card" onclick="showParcourDetails('pasi')">
+                        <h3>'PASI' - Mission PILOTAGE</h3>
+                        <div class="parcours-duration">31 jours / 217 heures</div>
+                        <div class="parcours-description">
+                            <strong>Piloter et animer la sécurité informatique</strong>
+                        </div>
+                        <ul class="parcours-highlights">
+                            <li>Mise en place d'une stratégie de cybersécurité</li>
+                            <li>Sécurisation des réseaux, protocoles et serveurs</li>
+                            <li>Animation et évaluation de la stratégie de cybersécurité</li>
+                            <li>Pilotage de projets de sécurité</li>
+                        </ul>
+                        <div style="text-align: center; margin-top: 1rem;">
+                            <span class="cta-button">En Savoir Plus</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2>Pourquoi Choisir Nos Formations ?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🎯</div>
+                        <h3>100% Opérationnel</h3>
+                        <p>Formations axées sur la pratique avec des outils et scénarios réels</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">👥</div>
+                        <h3>Experts du Terrain</h3>
+                        <p>Formateurs issus de SOC, CERT et entreprises spécialisées</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🏆</div>
+                        <h3>Certifications Reconnues</h3>
+                        <p>Diplômes validés par les branches professionnelles</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💼</div>
+                        <h3>Financement OPCO</h3>
+                        <p>Formations prises en charge pour les salariés d'entreprises adhérentes</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Page détails DTISI -->
+    <div id="dtisi-details" class="page">
+        <div class="breadcrumb">
+            <div class="breadcrumb-content">
+                <a href="#" onclick="showPage('opco-landing')">Accueil OPCO Atlas</a> > Certification DTISI
+            </div>
+        </div>
+
+        <div class="container">
+            <section class="section">
+                <h2>Certification DTISI - Détecter et Traiter des Incidents de Sécurité Informatique</h2>
+                
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3>Informations Générales</h3>
+                        <ul class="parcours-highlights">
+                            <li><strong>Durée :</strong> 23 jours (161 heures)</li>
+                            <li><strong>Amplitude :</strong> Maximum 4 mois</li>
+                            <li><strong>Modalité :</strong> Formation mixte (présentiel + distanciel)</li>
+                            <li><strong>Groupe :</strong> 4 à 12 stagiaires</li>
+                            <li><strong>Certification :</strong> Reconnue au Répertoire Spécifique</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <h3>Prérequis</h3>
+                        <p>L'un des critères suivants :</p>
+                        <ul class="parcours-highlights">
+                            <li>Expérience professionnelle en informatique (DSI ou ESN)</li>
+                            <li>Diplôme/certification niveau 5 en informatique (BTS SIO, DUT, BUT Informatique, etc.)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3>Parcours de Formation - 7 Axes Pédagogiques</h3>
+                    <div class="parcours-grid">
+                        <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px;">
+                            <h4>Axe 1 : Les fondamentaux de la cybersécurité</h4>
+                            <p><strong>2 jours</strong> - Bases essentielles et enjeux de la sécurité informatique</p>
+                        </div>
+                        <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px;">
+                            <h4>Axe 2 : État de l'art du SOC</h4>
+                            <p><strong>4 jours</strong> - Organisation et fonctionnement d'un centre opérationnel de sécurité</p>
+                        </div>
+                        <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px;">
+                            <h4>Axe 3 : Gestion des incidents de sécurité</h4>
+                            <p><strong>10 jours</strong> - Détection, qualification et traitement des incidents</p>
+                        </div>
+                        <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px;">
+                            <h4>Axe 4 : Les fondamentaux de l'investigation numérique</h4>
+                            <p><strong>1 jour</strong> - Techniques d'analyse forensique</p>
+                        </div>
+                        <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px;">
+                            <h4>Axe 5 : La gestion de crise en cybersécurité</h4>
+                            <p><strong>3 jours</strong> - Procédures et coordination en situation de crise</p>
+                        </div>
+                        <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px;">
+                            <h4>Axe 6 : La sensibilisation des équipes et amélioration continue</h4>
+                            <p><strong>2 jours</strong> - Communication et optimisation des processus</p>
+                        </div>
+                        <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px;">
+                            <h4>Axe 7 : La veille en cybersécurité (OINST)</h4>
+                            <p><strong>1 jour</strong> - Techniques de veille et intelligence des menaces</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3>Compétences Visées</h3>
+                    <div class="parcours-grid">
+                        <div>
+                            <ul class="parcours-highlights">
+                                <li>Identifier les principaux vecteurs d'attaque sur un SI</li>
+                                <li>Implémenter des scénarios de détection d'incidents</li>
+                                <li>Qualifier les évènements de cybersécurité</li>
+                                <li>Catégoriser les incidents selon leur gravité</li>
+                                <li>Résoudre des incidents de sécurité mineurs</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <ul class="parcours-highlights">
+                                <li>Tracer les événements via logs et analyse forensics</li>
+                                <li>Accompagner les équipes en gestion de crise</li>
+                                <li>Contribuer à la sensibilisation des utilisateurs</li>
+                                <li>Formuler des propositions d'amélioration</li>
+                                <li>Contribuer à la veille permanente sur les menaces</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3>Modalités d'Évaluation</h3>
+                    <p><strong>Jeu de rôle + Soutenance orale (3h30 total)</strong></p>
+                    <ul class="parcours-highlights">
+                        <li>Phase 1 : Compréhension du contexte d'intervention (1h)</li>
+                        <li>Phase 2 : Détection et traitement d'un incident simulé (1h30)</li>
+                        <li>Phase 3 : Débriefing et amélioration continue (30min)</li>
+                        <li>Soutenance : Présentation (15min) + Questions du jury (15min)</li>
+                    </ul>
+                    <p><strong>Conditions de réussite :</strong> 7 compétences sur 10 validées (≥70%) et niveau minimum de 50% pour les compétences non validées.</p>
+                </div>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <a href="#" onclick="showPage('contact')" class="cta-button">Candidater à cette Formation</a>
+                    <a href="#" onclick="showPage('opco-landing')" class="back-button">Retour</a>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Page détails PASI -->
+    <div id="pasi-details" class="page">
+        <div class="breadcrumb">
+            <div class="breadcrumb-content">
+                <a href="#" onclick="showPage('opco-landing')">Accueil OPCO Atlas</a> > Certification PASI
+            </div>
+        </div>
+
+        <div class="container">
+            <section class="section">
+                <h2>Certification PASI - Piloter et Animer la Sécurité Informatique</h2>
+                
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3>Informations Générales</h3>
+                        <ul class="parcours-highlights">
+                            <li><strong>Durée :</strong> 31 jours (217 heures)</li>
+                            <li><strong>Amplitude :</strong> Maximum 6 mois</li>
+                            <li><strong>Modalité :</strong> Formation mixte (présentiel + distanciel)</li>
+                            <li><strong>Groupe :</strong> 4 à 12 stagiaires</li>
+                            <li><strong>Certification :</strong> Reconnue au Répertoire Spécifique</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <h3>Prérequis</h3>
+                        <p>L'un des critères suivants :</p>
+                        <ul class="parcours-highlights">
+                            <li>Expérience professionnelle en informatique (DSI ou ESN)</li>
+                            <li>Diplôme/certification niveau 5 en informatique (BTS SIO, DUT, BUT Informatique, etc.)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3>Parcours de Formation - 7 Axes Pédagogiques</h3>
+                    <div class="parcours-grid">
+                        <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px;">
+                            <h4>Axe 1 : Les fondamentaux de la sécurité des systèmes et des réseaux</h4>
+                            <p><strong>5 jours</strong> - Bases techniques et architecturales de la sécurité</p>
+                        </div>
+                        <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px;">
+                            <h4>Axe 2 : Les fondamentaux de la réglementation sur la cybersécurité</h4>
+                            <p><strong>1 jour</strong> - Cadre juridique et normatif (RGPD, ISO 27001, etc.)</p>
+                        </div>
+                        <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px;">
+                            <h4>Axe 3 : Pilotage d'un plan d'action de cybersécurité</h4>
+                            <p><strong>10 jours</strong> - Stratégie, gouvernance et pilotage de projets</p>
+                        </div>
+                        <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px;">
+                            <h4>Axe 4 : Analyse et évaluation des risques de sécurité</h4>
+                            <p><strong>6 jours</strong> - Méthodologies d'analyse de risques et audit</p>
+                        </div>
+                        <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px;">
+                            <h4>Axe 5 : Organisation et coordination des réponses à incident</h4>
+                            <p><strong>5 jours</strong> - Gestion de crise et coordination des équipes</p>
+                        </div>
+                        <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px;">
+                            <h4>Axe 6 : Mise en œuvre d'actions de contrôle de cybersécurité</h4>
+                            <p><strong>3 jours</strong> - Tests, audits et évaluation de l'efficacité</p>
+                        </div>
+                        <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px;">
+                            <h4>Axe 7 : Sensibilisation et formation des équipes</h4>
+                            <p><strong>1 jour</strong> - Communication et accompagnement au changement</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3>Compétences Visées</h3>
+                    <div class="parcours-grid">
+                        <div>
+                            <ul class="parcours-highlights">
+                                <li>Réaliser un état des lieux du système d'information</li>
+                                <li>Évaluer les risques de sécurité et réglementation</li>
+                                <li>Piloter un plan d'actions en cybersécurité</li>
+                                <li>Organiser la réponse à incident de l'entreprise</li>
+                                <li>Mettre en œuvre la sécurisation des actifs IT</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <ul class="parcours-highlights">
+                                <li>Encadrer la gestion des incidents de sécurité</li>
+                                <li>Évaluer l'efficacité des mesures de cybersécurité</li>
+                                <li>Sensibiliser les utilisateurs finaux</li>
+                                <li>Sélectionner les formations en cybersécurité</li>
+                                <li>Réaliser une veille technique et réglementaire</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3>Modalités d'Évaluation</h3>
+                    <p><strong>Dossier professionnel + Soutenance orale (40 minutes)</strong></p>
+                    <ul class="parcours-highlights">
+                        <li>Dossier professionnel : 20 pages sur situation professionnelle vécue</li>
+                        <li>Remise du dossier 15 jours avant la soutenance</li>
+                        <li>Soutenance : Présentation (15-20min) + Questions du jury (10-15min)</li>
+                        <li>Évaluation sur l'ensemble des 10 compétences du référentiel</li>
+                    </ul>
+                    <p><strong>Conditions de réussite :</strong> 7 compétences sur 10 validées (≥70%) et niveau minimum de 50% pour les compétences non validées.</p>
+                </div>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <a href="#" onclick="showPage('contact')" class="cta-button">Candidater à cette Formation</a>
+                    <a href="#" onclick="showPage('opco-landing')" class="back-button">Retour</a>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Page de contact -->
+    <div id="contact" class="page">
+        <div class="breadcrumb">
+            <div class="breadcrumb-content">
+                <a href="#" onclick="showPage('opco-landing')">Accueil OPCO Atlas</a> > Candidature
+            </div>
+        </div>
+
+        <div class="container">
+            <section class="section">
+                <h2>Candidater aux Certifications OPCO Atlas</h2>
+                
+                <div class="contact-form">
+                    <form id="candidature-form">
+                        <div class="form-group">
+                            <label for="parcours">Parcours souhaité *</label>
+                            <select id="parcours" name="parcours" required>
+                                <option value="">Sélectionnez un parcours</option>
+                                <option value="dtisi">DTISI - Détecter et traiter des incidents de sécurité informatique (23j)</option>
+                                <option value="pasi">PASI - Piloter et animer la sécurité informatique (31j)</option>
+                                <option value="les-deux">Les deux parcours</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="civilite">Civilité *</label>
+                            <select id="civilite" name="civilite" required>
+                                <option value="">Sélectionnez</option>
+                                <option value="m">Monsieur</option>
+                                <option value="mme">Madame</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="nom">Nom *</label>
+                            <input type="text" id="nom" name="nom" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prenom">Prénom *</label>
+                            <input type="text" id="prenom" name="prenom" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email professionnel *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="telephone">Téléphone *</label>
+                            <input type="tel" id="telephone" name="telephone" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="entreprise">Entreprise *</label>
+                            <input type="text" id="entreprise" name="entreprise" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="poste">Poste actuel *</label>
+                            <input type="text" id="poste" name="poste" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="experience">Années d'expérience en informatique *</label>
+                            <select id="experience" name="experience" required>
+                                <option value="">Sélectionnez</option>
+                                <option value="0-2">0 à 2 ans</option>
+                                <option value="3-5">3 à 5 ans</option>
+                                <option value="6-10">6 à 10 ans</option>
+                                <option value="plus-10">Plus de 10 ans</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="formation">Formation initiale en informatique</label>
+                            <input type="text" id="formation" name="formation" placeholder="BTS SIO, DUT Informatique, Licence Pro, etc.">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="motivation">Motivation pour cette formation *</label>
+                            <textarea id="motivation" name="motivation" required placeholder="Décrivez vos motivations, objectifs professionnels et comment cette formation s'inscrit dans votre parcours..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="modalite">Modalité préférée *</label>
+                            <select id="modalite" name="modalite" required>
+                                <option value="">Sélectionnez</option>
+                                <option value="inter">Formation inter-entreprises</option>
+                                <option value="intra">Formation intra-entreprise</option>
+                                <option value="indifferent">Indifférent</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="periode">Période souhaitée</label>
+                            <input type="text" id="periode" name="periode" placeholder="Ex: 1er trimestre 2025, flexible, etc.">
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 2rem;">
+                            <label>
+                                <input type="checkbox" required> 
+                                J'accepte que mes données soient utilisées dans le cadre de ma candidature et je consens à être recontacté par ACG CyberAcademy. *
+                            </label>
+                        </div>
+
+                        <div style="text-align: center;">
+                            <button type="submit" class="cta-button">Envoyer ma Candidature</button>
+                            <a href="#" onclick="showPage('opco-landing')" class="back-button">Retour</a>
+                        </div>
+                    </form>
+                </div>
+
+                <div style="margin-top: 3rem; text-align: center; background: white; padding: 2rem; border-radius: 10px;">
+                    <h3>Besoin d'informations complémentaires ?</h3>
+                    <p>Notre équipe est à votre disposition pour répondre à toutes vos questions.</p>
+                    <div style="margin-top: 1rem;">
+                        <p><strong>📞 Téléphone :</strong> +33 1 89 62 34 30</p>
+                        <p><strong>✉️ Email :</strong> formation@acgcybersecurity.fr</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Show selected page
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+            
+            // Update navigation
+            const navLinks = document.querySelectorAll('.nav-menu a');
+            navLinks.forEach(link => link.classList.remove('active'));
+        }
+
+        function showParcourDetails(parcourType) {
+            if (parcourType === 'dtisi') {
+                showPage('dtisi-details');
+            } else if (parcourType === 'pasi') {
+                showPage('pasi-details');
+            }
+        }
+
+        // Handle form submission
+        document.getElementById('candidature-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Show success message
+            alert('Votre candidature a été envoyée avec succès ! Notre équipe vous recontactera dans les plus brefs délais.');
+            
+            // Reset form
+            this.reset();
+            
+            // Redirect to landing page
+            showPage('opco-landing');
+        });
+
+        // Smooth scrolling for anchor links
+        document.addEventListener('DOMContentLoaded', function() {
+            const links = document.querySelectorAll('a[href^="#"]');
+            links.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
